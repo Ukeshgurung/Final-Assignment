@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS | Ukesh Gurung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar"> <!-- top nav -->
+    <div class="nav-brand">Ukesh Gurung</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html" class="active">CSS</a></li> <!-- current page -->
+      <li><a href="bootstrap.html">Bootstrap</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button> <!-- mobile menu btn -->
+  </nav>
+
+  <div class="page-hero"> <!-- top banner -->
+    <h1>CSS  Styling the Web</h1>
+    <p>Cascading Style Sheets transform plain HTML into beautiful, responsive designs.</p>
+  </div>
+
+  <div class="content-section">
+
+    <h2>What is CSS?</h2>
+    <p>CSS stands for <strong>Cascading Style Sheets</strong>. It controls the visual presentation of HTML elements  colours, fonts, spacing, layout, animations, and responsive behaviour across different screen sizes.</p>
+
+    <div class="info-box"> <!-- info highlight -->
+      <strong> The "Cascading" Part</strong>
+      Styles cascade from parent to child, and rules are applied in order of specificity and source order. The most specific rule wins!
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>CSS Syntax</h2>
+    <div class="snippet"> <!-- example css code -->
+<span class="cm">/* Selector { property: value; } */</span>
+
+<span class="fn">h1</span> {
+  <span class="kw">color</span>: <span class="val">#2563eb</span>; <!-- text colour -->
+  <span class="kw">font-size</span>: <span class="val">2.5rem</span>;
+  <span class="kw">font-weight</span>: <span class="val">700</span>;
+  <span class="kw">text-align</span>: <span class="val">center</span>;
+}
+
+<span class="fn">.card</span> {
+  <span class="kw">background</span>: <span class="val">white</span>;
+  <span class="kw">border-radius</span>: <span class="val">16px</span>; <!-- rounded corners -->
+  <span class="kw">padding</span>: <span class="val">24px</span>;
+  <span class="kw">box-shadow</span>: <span class="val">0 4px 24px rgba(0,0,0,0.1)</span>;
+}
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Live Demo  CSS Box Model</h2>
+    <p>Every HTML element is a rectangular box made up of: <strong>content  padding  border  margin</strong>.</p>
+
+    <div class="demo-box"> <!-- box model visual -->
+      <h4> Box Model Visualiser</h4>
+      <div style="display:flex; justify-content:center;">
+        <div style="background:#fef3c7; padding:28px; border-radius:12px; border:3px dashed #f59e0b; position:relative;"> <!-- outer = margin -->
+          <div style="position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:0.75rem; color:#92400e; font-weight:600;">MARGIN</div>
+          <div style="background:#dbeafe; padding:20px; border-radius:8px; border:3px solid #2563eb; position:relative;"> <!-- border box -->
+            <div style="position:absolute; top:-18px; left:50%; transform:translateX(-50%); font-size:0.75rem; color:#1e40af; font-weight:600;">BORDER</div>
+            <div style="background:#d1fae5; padding:16px; border-radius:4px; position:relative;"> <!-- padding box -->
+              <div style="position:absolute; top:-18px; left:50%; transform:translateX(-50%); font-size:0.75rem; color:#065f46; font-weight:600;">PADDING</div>
+              <div style="background:#2453a6; color:white; padding:14px 28px; border-radius:4px; text-align:center; font-size:0.875rem; font-weight:600;">CONTENT</div> <!-- inner content -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-box"> <!-- live css changer -->
+      <h4>Live Example - Change CSS Values</h4>
+      <p>Use the controls to change the preview card without editing the HTML.</p>
+      <div class="preview-card" id="css-live-card"> <!-- card that updates live -->
+        <div class="preview-card-header">
+          <strong>CSS Preview Card</strong>
+          <p style="color:white; margin:6px 0 0;">This card updates live using JavaScript and CSS.</p>
+        </div>
+        <div class="preview-card-body">
+          <p id="css-live-text">CSS controls colour, spacing, borders, shadows, and layout.</p>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <label>Radius
+          <input type="range" min="0" max="28" value="14" id="radius-range" oninput="updateCssPreview()"/> <!-- slider for border radius -->
+        </label>
+        <label>Padding
+          <input type="range" min="12" max="42" value="22" id="padding-range" oninput="updateCssPreview()"/> <!-- slider for padding -->
+        </label>
+        <select id="theme-select" class="demo-select" onchange="updateCssPreview()"> <!-- changes card colour theme -->
+          <option value="calm">Calm</option>
+          <option value="fresh">Fresh</option>
+          <option value="warm">Warm</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Live Demo  CSS Animations</h2>
+    <p>CSS can create smooth animations using <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.85em;">@keyframes</code> and <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.85em;">transition</code> properties:</p>
+
+    <div class="demo-box"> <!-- animation cards -->
+      <h4> Hover & Animation Demo</h4>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+        <div class="anim-card pulse-card"> <!-- pulsing animation -->
+          <div style="font-size:1.4rem; font-weight:800;">CSS</div>
+          <div style="font-size:0.8rem; margin-top:8px; color:#666;">Pulse</div>
+        </div>
+        <div class="anim-card hover-card"> <!-- moves on hover -->
+          <div style="font-size:1.4rem; font-weight:800;">MOVE</div>
+          <div style="font-size:0.8rem; margin-top:8px; color:#666;">Hover me</div>
+        </div>
+        <div class="anim-card spin-card"> <!-- spinning animation -->
+          <div style="font-size:1.4rem; font-weight:800;">360</div>
+          <div style="font-size:0.8rem; margin-top:8px; color:#666;">Spin</div>
+        </div>
+        <div class="anim-card bounce-card"> <!-- bouncing animation -->
+          <div style="font-size:1.4rem; font-weight:800;">UP</div>
+          <div style="font-size:0.8rem; margin-top:8px; color:#666;">Bounce</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>CSS Flexbox vs Grid</h2>
+    <div class="two-col"> <!-- comparing flexbox and grid -->
+      <div class="col-card">
+        <div class="mini-icon">1D</div>
+        <h3>Flexbox</h3>
+        <p style="color:#4a5578; font-size:0.9rem; margin-bottom:12px;">Best for one-dimensional layouts (row OR column).</p>
+        <div class="snippet" style="font-size:0.8rem;">
+<span class="fn">.container</span> {
+  <span class="kw">display</span>: <span class="val">flex</span>; <!-- turns container into flexbox -->
+  <span class="kw">gap</span>: <span class="val">16px</span>;
+  <span class="kw">align-items</span>: <span class="val">center</span>;
+}</div>
+      </div>
+      <div class="col-card">
+        <div class="mini-icon">2D</div>
+        <h3>CSS Grid</h3>
+        <p style="color:#4a5578; font-size:0.9rem; margin-bottom:12px;">Best for two-dimensional layouts (rows AND columns).</p>
+        <div class="snippet" style="font-size:0.8rem;">
+<span class="fn">.container</span> {
+  <span class="kw">display</span>: <span class="val">grid</span>; <!-- turns container into grid -->
+  <span class="kw">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>;
+  <span class="kw">gap</span>: <span class="val">24px</span>;
+}</div>
+      </div>
+    </div>
+
+    <h2>CSS Skills Shown Here</h2>
+    <ul class="learning-list"> <!-- summary of what i practiced -->
+      <li>Using selectors to target elements, classes, and states.</li>
+      <li>Building flexible page layouts with Flexbox and CSS Grid.</li>
+      <li>Creating hover states, transitions, and keyframe animations.</li>
+      <li>Writing responsive media queries for smaller screens.</li>
+    </ul>
+
+  </div>
+
+  <footer class="footer"> <!-- bottom footer -->
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <style>
+    .anim-card { /* base card style for all animation demos */
+      background: white;
+      border-radius: 14px;
+      padding: 24px 32px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .pulse-card { animation: pulse 2s ease-in-out infinite; } /* loops forever */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(0,0,0,0.08); } /* normal size */
+      50% { transform: scale(1.05); box-shadow: 0 8px 32px rgba(37,99,235,0.2); } /* bigger at middle */
+    }
+    .hover-card { transition: all 0.25s; cursor: pointer; } /* smooth animation on hover */
+    .hover-card:hover { transform: translateY(-12px) rotate(-3deg); box-shadow: 0 16px 40px rgba(0,0,0,0.15); } /* lifts up and tilts */
+    .spin-card > div:first-child { animation: spin 3s linear infinite; display: inline-block; } /* keeps spinning */
+    @keyframes spin { to { transform: rotate(360deg); } } /* full rotation */
+    .bounce-card > div:first-child { animation: bounce 1s ease-in-out infinite; display: inline-block; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); } /* starting position */
+      50% { transform: translateY(-12px); } /* goes up */
+    }
+  </style>
+
+  <script src="main.js"></script>
+</body>
+</html>

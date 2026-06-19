@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/> <!-- support special characters -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!-- mobile responsive -->
+  <title>Full Stack Dev | Ukesh Gurung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/> <!-- font import -->
+  <link rel="stylesheet" href="style.css"/> <!-- my main css -->
+</head>
+<body>
+
+  <nav class="navbar"> <!-- top nav bar -->
+    <div class="nav-brand">Ukesh Gurung</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="fullstack.html" class="active">Full Stack</a></li> <!-- current page -->
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="bootstrap.html">Bootstrap</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button> <!-- mobile menu icon -->
+  </nav>
+
+  <div class="page-hero"> <!-- banner section -->
+    <h1>Full Stack Development</h1>
+    <p>Understanding the complete picture  from server to screen.</p>
+  </div>
+
+  <div class="content-section"> <!-- main page body -->
+
+    <h2>What is Full Stack Development?</h2>
+    <p>Full Stack Development refers to the practice of working on <strong>both the front-end and back-end</strong> of a web application. A full stack developer understands the entire flow of a web application  from the database to the browser.</p>
+
+    <div class="tag-pills"> <!-- small tags showing topics -->
+      <span class="pill">Front-End</span>
+      <span class="pill green">Back-End</span>
+      <span class="pill amber">Database</span>
+      <span class="pill pink">DevOps</span>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="two-col"> <!-- side by side comparison -->
+      <div class="col-card"> <!-- frontend card -->
+        <div class="mini-icon icon-browser" aria-hidden="true"></div>
+        <h3> Front-End (Client Side)</h3>
+        <p style="color:#4a5578; font-size:0.9rem;">Everything the user sees and interacts with. Built with HTML, CSS, and JavaScript. Frameworks like React, Vue, or Angular are commonly used.</p>
+        <div class="tag-pills" style="margin-top:12px;">
+          <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span>
+        </div>
+      </div>
+      <div class="col-card"> <!-- backend card -->
+        <div class="mini-icon icon-server" aria-hidden="true"></div>
+        <h3> Back-End (Server Side)</h3>
+        <p style="color:#4a5578; font-size:0.9rem;">The logic, data processing, and APIs that power the application. Languages like Node.js, Python, PHP, or Java are used here.</p>
+        <div class="tag-pills" style="margin-top:12px;">
+          <span class="pill green">Node.js</span><span class="pill green">Python</span><span class="pill green">PHP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box"> <!-- highlight box -->
+      <strong> Key Insight</strong>
+      A full stack developer doesn't have to be an expert in every layer  but they must understand how all layers communicate and connect with each other.
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>How a Web Request Works</h2>
+    <p>When you type a URL into a browser, a complex journey begins. Here's a simplified flow:</p>
+
+    <!-- Animated flow diagram -->
+    <div class="demo-box">
+      <h4> Request / Response Cycle</h4>
+      <div class="flow-diagram"> <!-- the 4 step flow -->
+        <div class="flow-step">
+          <div class="flow-icon icon-browser" aria-hidden="true"></div>
+          <div class="flow-label">User (Browser)</div>
+          <div class="flow-desc">Types URL, sends HTTP request</div>
+        </div>
+        <div class="flow-arrow"></div> <!-- arrow between steps -->
+        <div class="flow-step">
+          <div class="flow-icon icon-server" aria-hidden="true"></div>
+          <div class="flow-label">Web Server</div>
+          <div class="flow-desc">Receives request, runs logic</div>
+        </div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step">
+          <div class="flow-icon icon-database" aria-hidden="true"></div>
+          <div class="flow-label">Database</div>
+          <div class="flow-desc">Returns data to server</div>
+        </div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step">
+          <div class="flow-icon icon-response" aria-hidden="true"></div>
+          <div class="flow-label">Response</div>
+          <div class="flow-desc">HTML/JSON sent back to browser</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-box"> <!-- fake api demo -->
+      <h4>Live Example - Mini API Response</h4>
+      <p>Choose a request and see how a server might answer the browser.</p>
+      <div class="demo-controls">
+        <select id="api-select" class="demo-select"> <!-- pick which endpoint -->
+          <option value="profile">GET /api/profile</option>
+          <option value="courses">GET /api/courses</option>
+          <option value="contact">POST /api/contact</option>
+        </select>
+        <button class="demo-button" type="button" onclick="showApiResponse()">Send request</button> <!-- runs js function -->
+      </div>
+      <div class="snippet" id="api-output" style="margin-bottom:0;"> <!-- json output shows here -->
+{
+  "name": "Ukesh Gurung",
+  "role": "Full Stack Development Student",
+  "status": "Learning by building"
+}
+      </div>
+    </div>
+
+    <div class="demo-box"> <!-- stack layer buttons -->
+      <h4>Interactive Stack Layer Selector</h4>
+      <p>Click each layer to see what a developer works on in that part of the application.</p>
+      <div class="demo-controls">
+        <button class="demo-button" type="button" onclick="updateStackChoice('frontend')">Front-End</button>
+        <button class="demo-button" type="button" onclick="updateStackChoice('backend')">Back-End</button>
+        <button class="demo-button" type="button" onclick="updateStackChoice('database')">Database</button>
+        <button class="demo-button" type="button" onclick="updateStackChoice('deploy')">Deployment</button>
+      </div>
+      <div class="live-output" id="stack-choice-output" style="margin-top:16px;"> <!-- text changes here -->
+        Pick a full stack layer to see its responsibility.
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Popular Full Stack Combinations</h2>
+    <div class="two-col">
+      <div class="col-card"> <!-- mean stack info -->
+        <div class="mini-icon icon-network" aria-hidden="true"></div>
+        <h3>MEAN Stack</h3>
+        <p style="color:#4a5578; font-size:0.9rem;"><strong>M</strong>ongoDB  <strong>E</strong>xpress  <strong>A</strong>ngular  <strong>N</strong>ode.js  all JavaScript, end to end.</p>
+      </div>
+      <div class="col-card"> <!-- lamp stack info -->
+        <div class="mini-icon icon-layers" aria-hidden="true"></div>
+        <h3>LAMP Stack</h3>
+        <p style="color:#4a5578; font-size:0.9rem;"><strong>L</strong>inux  <strong>A</strong>pache  <strong>M</strong>ySQL  <strong>P</strong>HP  a classic and battle-tested combination.</p>
+      </div>
+    </div>
+
+    <h2>What a Full Stack Developer Builds</h2>
+    <ul class="learning-list"> <!-- summary list -->
+      <li>Responsive pages that users can open from any screen size.</li>
+      <li>Forms that validate input before sending data to a server.</li>
+      <li>APIs that receive requests and return useful JSON responses.</li>
+      <li>Databases that store user accounts, products, bookings, or messages.</li>
+    </ul>
+
+  </div>
+
+  <footer class="footer"> <!-- bottom footer -->
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <script src="main.js"></script> <!-- main js file -->
+</body>
+</html>

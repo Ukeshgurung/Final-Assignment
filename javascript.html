@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <title>JavaScript | Ukesh Gurung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/> 
+  <link rel="stylesheet" href="style.css"/> 
+</head>
+<body>
+
+  <nav class="navbar"> <!-- top navigation -->
+    <div class="nav-brand">Ukesh Gurung</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="bootstrap.html">Bootstrap</a></li>
+      <li><a href="javascript.html" class="active">JavaScript</a></li> <!-- current page -->
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button> <!-- mobile menu btn -->
+  </nav>
+
+  <div class="page-hero"> <!-- top banner -->
+    <h1>JavaScript  The Language of the Web</h1>
+    <p>Add interactivity, logic, and dynamic behaviour to any web page.</p>
+  </div>
+
+  <div class="content-section">
+
+    <h2>What is JavaScript?</h2>
+    <p>JavaScript (JS) is a <strong>lightweight, interpreted programming language</strong> that runs directly in the browser. It is what makes web pages interactive  responding to user actions, updating content dynamically, validating forms, animating elements, and communicating with servers.</p>
+
+    <div class="tag-pills"> <!-- topic tags -->
+      <span class="pill">Variables</span>
+      <span class="pill green">Functions</span>
+      <span class="pill amber">DOM Manipulation</span>
+      <span class="pill pink">Events</span>
+      <span class="pill">Loops</span>
+      <span class="pill green">Arrays &amp; Objects</span>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Core Concepts</h2>
+
+    <div class="two-col"> <!-- 2 code examples side by side -->
+      <div>
+        <h3 style="margin-bottom:12px;">Variables &amp; Functions</h3>
+        <div class="snippet">
+<span class="cm">// Variables</span>
+<span class="kw">const</span> name = <span class="str">"Ukesh"</span>; <!-- const = value cant change -->
+<span class="kw">let</span> age = <span class="val">21</span>; <!-- let = value can change later -->
+
+<span class="cm">// Function</span>
+<span class="kw">function</span> <span class="fn">greet</span>(person) {
+  <span class="kw">return</span> <span class="str">`Hello, ${person}!`</span>; <!-- template string with variable -->
+}
+
+<span class="fn">console</span>.log(<span class="fn">greet</span>(name)); <!-- prints to console -->
+<span class="cm">// "Hello, Ukesh!"</span>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px;">DOM Manipulation</h3>
+        <div class="snippet">
+<span class="cm">// Get element</span>
+<span class="kw">const</span> btn = <span class="fn">document</span>
+  .querySelector(<span class="str">'#myBtn'</span>); <!-- finds element by id -->
+
+<span class="cm">// Add event listener</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => { <!-- runs when clicked -->
+  <span class="fn">document</span>.querySelector(<span class="str">'h1'</span>)
+    .textContent = <span class="str">'Clicked!'</span>; <!-- changes the text -->
+});
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Live Demo  Interactive Colour Picker</h2>
+    <p>This demo uses JavaScript to listen for events and update the DOM in real time:</p>
+
+    <div class="demo-box"> <!-- colour change demo -->
+      <h4> Background Colour Changer</h4>
+      <div id="colour-demo" style="background:#dbeafe; border-radius:12px; padding:36px; text-align:center; transition:background 0.4s;"> <!-- background changes here -->
+        <p style="font-weight:600; margin-bottom:20px;" id="colour-label">Click a colour to change the background!</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button class="colour-btn" data-colour="#dbeafe" data-label="Sky Blue" style="background:#2563eb;">Sky Blue</button> <!-- data attrs hold colour info -->
+          <button class="colour-btn" data-colour="#d1fae5" data-label="Mint Green" style="background:#10b981;">Mint Green</button>
+          <button class="colour-btn" data-colour="#fce7f3" data-label="Rose Pink" style="background:#ec4899;">Rose Pink</button>
+          <button class="colour-btn" data-colour="#fef3c7" data-label="Amber Yellow" style="background:#f59e0b;">Amber</button>
+          <button class="colour-btn" data-colour="#ede9fe" data-label="Lavender" style="background:#7c3aed;">Lavender</button>
+          <button class="colour-btn" data-colour="#f1f5f9" data-label="Cool Gray" style="background:#64748b;">Cool Gray</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2> Live Calculator</h2>
+    <p>A fully working calculator built with JavaScript  demonstrating event handling, DOM updates, string parsing, and mathematical operations:</p>
+
+    <div class="demo-box"> <!-- calculator demo -->
+      <h4> JavaScript Calculator Demo</h4>
+      <div class="calculator">
+        <div class="calc-display"> <!-- shows numbers -->
+          <div class="calc-expression" id="calc-expr"></div>
+          <div class="calc-result" id="calc-result">0</div>
+        </div>
+        <div class="calc-grid"> <!-- all the buttons -->
+          <button class="calc-btn clear" onclick="calcClear()">AC</button> <!-- clears everything -->
+          <button class="calc-btn op" onclick="calcToggleSign()">+/-</button>
+          <button class="calc-btn op" onclick="calcPercent()">%</button>
+          <button class="calc-btn op" onclick="calcOperator('/')">/</button>
+
+          <button class="calc-btn num" onclick="calcNum('7')">7</button>
+          <button class="calc-btn num" onclick="calcNum('8')">8</button>
+          <button class="calc-btn num" onclick="calcNum('9')">9</button>
+          <button class="calc-btn op" onclick="calcOperator('*')">*</button>
+
+          <button class="calc-btn num" onclick="calcNum('4')">4</button>
+          <button class="calc-btn num" onclick="calcNum('5')">5</button>
+          <button class="calc-btn num" onclick="calcNum('6')">6</button>
+          <button class="calc-btn op" onclick="calcOperator('-')">-</button>
+
+          <button class="calc-btn num" onclick="calcNum('1')">1</button>
+          <button class="calc-btn num" onclick="calcNum('2')">2</button>
+          <button class="calc-btn num" onclick="calcNum('3')">3</button>
+          <button class="calc-btn op" onclick="calcOperator('+')">+</button>
+
+          <button class="calc-btn num zero" onclick="calcNum('0')">0</button>
+          <button class="calc-btn num" onclick="calcDecimal()">.</button>
+          <button class="calc-btn eq" onclick="calcEquals()">=</button> <!-- runs the calculation -->
+        </div>
+      </div>
+    </div>
+
+    <div class="snippet" style="margin-top:24px;"> <!-- simplified calculator code shown to reader -->
+<span class="cm">// Calculator logic  JavaScript</span>
+<span class="kw">let</span> currentVal = <span class="str">''</span>; <!-- number being typed -->
+<span class="kw">let</span> prevVal = <span class="str">''</span>; <!-- number before operator -->
+<span class="kw">let</span> operator = <span class="str">''</span>; <!-- which operator was picked -->
+
+<span class="kw">function</span> <span class="fn">calcNum</span>(n) {
+  currentVal += n; <!-- adds digit to current number -->
+  <span class="fn">updateDisplay</span>();
+}
+
+<span class="kw">function</span> <span class="fn">calcOperator</span>(op) {
+  <span class="kw">if</span> (currentVal === <span class="str">''</span>) <span class="kw">return</span>; <!-- stop if nothing typed yet -->
+  prevVal = currentVal;
+  operator = op;
+  currentVal = <span class="str">''</span>;
+}
+
+<span class="kw">function</span> <span class="fn">calcEquals</span>() {
+  <span class="cm">// Evaluate and display result</span>
+  <span class="kw">const</span> result = <span class="fn">evaluate</span>(prevVal, currentVal, operator);
+  currentVal = <span class="fn">String</span>(result);
+  <span class="fn">updateDisplay</span>();
+}
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Live Demo  Form Validation</h2>
+    <p>JavaScript can check user input before sending it to a server.</p>
+
+    <div class="demo-box"> <!-- signup validation demo -->
+      <h4>Instant Sign-Up Check</h4>
+      <div class="live-output" style="max-width:520px; margin:0 auto;">
+        <label style="display:block; font-weight:700; margin-bottom:6px;">Name</label>
+        <input id="signup-name" class="demo-input" type="text" placeholder="Enter your name" oninput="validateSignup()" style="width:100%; margin-bottom:12px;"/> <!-- checks on every keypress -->
+        <label style="display:block; font-weight:700; margin-bottom:6px;">Email</label>
+        <input id="signup-email" class="demo-input" type="email" placeholder="name@example.com" oninput="validateSignup()" style="width:100%; margin-bottom:12px;"/>
+        <label style="display:block; font-weight:700; margin-bottom:6px;">Password</label>
+        <input id="signup-password" class="demo-input" type="password" placeholder="At least 6 characters" oninput="validateSignup()" style="width:100%; margin-bottom:16px;"/>
+        <div id="signup-result" class="info-box" style="margin:0;">Fill in the form to see validation feedback.</div> <!-- feedback message shows here -->
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Live Demo  To-Do List</h2>
+    <p>Demonstrating arrays, DOM manipulation, and event handling:</p>
+
+    <div class="demo-box"> <!-- todo list demo -->
+      <h4> Dynamic To-Do List</h4>
+      <div style="background:white; border-radius:12px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); max-width:480px; margin:0 auto;">
+        <div style="display:flex; gap:10px; margin-bottom:16px;">
+          <input type="text" id="todo-input" placeholder="Add a new task..." onkeydown="if(event.key==='Enter')addTodo()" style="flex:1; padding:10px 14px; border:1.5px solid #e8e8ec; border-radius:8px; font-family:inherit; font-size:0.9rem; outline:none;" onfocus="this.style.borderColor='#2563eb'" onblur="this.style.borderColor='#e8e8ec'"/> <!-- enter key also adds task -->
+          <button onclick="addTodo()" style="background:#2563eb; color:white; border:none; padding:10px 18px; border-radius:8px; font-family:inherit; font-size:0.9rem; font-weight:500; cursor:pointer;">Add</button>
+        </div>
+        <ul id="todo-list" style="list-style:none; padding:0; display:flex; flex-direction:column; gap:8px;"> <!-- tasks get added here -->
+          <li class="todo-item" data-done="false">Learn HTML</li>
+          <li class="todo-item" data-done="false">Master CSS</li>
+          <li class="todo-item" data-done="false">Build with Bootstrap</li>
+          <li class="todo-item" data-done="false">Write JavaScript</li>
+        </ul>
+        <p style="font-size:0.8rem; color:#888; margin-top:16px;" id="todo-count">4 tasks remaining</p> <!-- updates as tasks change -->
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Interactive Mini Quiz</h2>
+    <p>This short quiz shows how JavaScript can react to button clicks and update feedback immediately.</p>
+
+    <div class="demo-box"> <!-- mini quiz demo -->
+      <h4>JavaScript Concept Check</h4>
+      <p>Which feature lets JavaScript update page elements?</p>
+      <div class="demo-controls">
+        <button class="demo-button" type="button" onclick="checkMiniQuiz('css')">CSS Grid</button> <!-- wrong answer -->
+        <button class="demo-button" type="button" onclick="checkMiniQuiz('dom')">DOM Manipulation</button> <!-- correct answer -->
+        <button class="demo-button" type="button" onclick="checkMiniQuiz('html')">HTML Tags</button> <!-- wrong answer -->
+      </div>
+      <div id="mini-quiz-output" class="live-output" style="margin-top:16px;"> <!-- feedback text shows here -->
+        Choose an answer to check it.
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer"> <!-- bottom footer -->
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <style>
+    .colour-btn {
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s; /* smooth grow effect */
+    }
+    .colour-btn:hover { transform: scale(1.08); } /* grows a bit on hover */
+    .todo-item {
+      background: #f8f8f6;
+      border: 1.5px solid #e8e8ec;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .todo-item::before {
+      content: ''; /* empty box icon before text */
+      color: #2563eb;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .todo-item[data-done="true"] { /* style for completed tasks */
+      text-decoration: line-through;
+      color: #aaa;
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+    .todo-item[data-done="true"]::before { content: ''; color: #10b981; } /* checked icon */
+  </style>
+
+  <script>
+    // ===== COLOUR DEMO =====
+    document.querySelectorAll('.colour-btn').forEach(btn => { // loop through every colour button
+      btn.addEventListener('click', () => {
+        const demo = document.getElementById('colour-demo');
+        const label = document.getElementById('colour-label');
+        demo.style.background = btn.dataset.colour; // change bg using data attribute
+        label.textContent = ' ' + btn.dataset.label + ' selected!';
+      });
+    });
+
+    // ===== CALCULATOR =====
+    let currentVal = ''; // number currently being typed
+    let prevVal = ''; // number stored before operator was pressed
+    let operator = ''; // which math operator was chosen
+    let justCalc = false; // true right after pressing =
+
+    function updateDisplay() {
+      const disp = document.getElementById('calc-result');
+      const expr = document.getElementById('calc-expr');
+      disp.textContent = currentVal || prevVal || '0';
+      if (operator) expr.textContent = prevVal + ' ' + operator;
+      else expr.textContent = '';
+      // Shrink font if long
+      disp.style.fontSize = disp.textContent.length > 9 ? '1.4rem' : '2.4rem';
+    }
+
+    function calcNum(n) {
+      if (justCalc) { currentVal = ''; justCalc = false; } // start fresh after =
+      if (currentVal.length >= 12) return; // dont let number get too long
+      currentVal += n;
+      updateDisplay();
+    }
+
+    function calcOperator(op) {
+      if (currentVal === '' && prevVal === '') return;
+      if (currentVal !== '' && prevVal !== '') {
+        calcEquals(true); // chain calculation if pressing another operator
+      }
+      if (currentVal !== '') prevVal = currentVal;
+      operator = op;
+      currentVal = '';
+      justCalc = false;
+      updateDisplay();
+    }
+
+    function calcEquals(silent = false) {
+      if (prevVal === '' || operator === '' || currentVal === '') return;
+      const a = parseFloat(prevVal);
+      const b = parseFloat(currentVal);
+      let result;
+      if (operator === '+') result = a + b; // basic math operations
+      else if (operator === '-') result = a - b;
+      else if (operator === '*') result = a * b;
+      else if (operator === '/') result = b === 0 ? 'Error' : a / b; // avoid divide by zero
+
+      if (!silent) {
+        document.getElementById('calc-expr').textContent = prevVal + ' ' + operator + ' ' + currentVal + ' =';
+        prevVal = '';
+        operator = '';
+        justCalc = true;
+      } else {
+        prevVal = String(result);
+      }
+      currentVal = typeof result === 'number'
+        ? (Number.isInteger(result) ? String(result) : parseFloat(result.toFixed(8)).toString()) // remove long decimals
+        : result;
+      updateDisplay();
+    }
+
+    function calcClear() {
+      currentVal = ''; prevVal = ''; operator = ''; justCalc = false; // reset everything
+      updateDisplay();
+    }
+
+    function calcToggleSign() {
+      if (!currentVal) return;
+      currentVal = currentVal.startsWith('-') ? currentVal.slice(1) : '-' + currentVal; // flip +/-
+      updateDisplay();
+    }
+
+    function calcPercent() {
+      if (!currentVal) return;
+      currentVal = String(parseFloat(currentVal) / 100); // divide by 100 for %
+      updateDisplay();
+    }
+
+    function calcDecimal() {
+      if (currentVal.includes('.')) return; // only one dot allowed
+      currentVal += currentVal === '' ? '0.' : '.';
+      updateDisplay();
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', e => {
+      if (e.key >= '0' && e.key <= '9') calcNum(e.key); // number keys
+      else if (e.key === '+') calcOperator('+');
+      else if (e.key === '-') calcOperator('-');
+      else if (e.key === '*') calcOperator('*');
+      else if (e.key === '/') { e.preventDefault(); calcOperator('/'); } // stop browser search shortcut
+      else if (e.key === 'Enter' || e.key === '=') calcEquals();
+      else if (e.key === 'Escape') calcClear();
+      else if (e.key === '.') calcDecimal();
+      else if (e.key === 'Backspace') {
+        currentVal = currentVal.slice(0, -1); // remove last digit
+        updateDisplay();
+      }
+    });
+
+    // ===== TO-DO LIST =====
+    function styleAllTodos() {
+      document.querySelectorAll('.todo-item').forEach(item => {
+        item.onclick = function() {
+          const done = this.dataset.done === 'true';
+          this.dataset.done = String(!done); // toggle done status
+          updateCount();
+        };
+        // Delete on right-click
+        item.oncontextmenu = function(e) {
+          e.preventDefault(); // stop right-click menu from popping up
+          this.remove();
+          updateCount();
+        };
+      });
+    }
+
+    function updateCount() {
+      const items = document.querySelectorAll('.todo-item');
+      const remaining = Array.from(items).filter(i => i.dataset.done !== 'true').length; // count unfinished tasks
+      document.getElementById('todo-count').textContent = remaining + ' task' + (remaining !== 1 ? 's' : '') + ' remaining  Right-click to delete';
+    }
+
+    function addTodo() {
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (!text) return; // dont add empty task
+      const li = document.createElement('li');
+      li.className = 'todo-item';
+      li.dataset.done = 'false';
+      li.textContent = text;
+      document.getElementById('todo-list').appendChild(li);
+      input.value = ''; // clear input box
+      styleAllTodos();
+      updateCount();
+    }
+
+    styleAllTodos();
+    updateCount();
+
+    // ===== FORM VALIDATION =====
+    function validateSignup() {
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const result = document.getElementById('signup-result');
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); // regex checks email format
+
+      if (!name || !email || !password) {
+        result.textContent = 'Please complete all fields.';
+        result.style.borderLeftColor = '#b8872f';
+      } else if (!emailOk) {
+        result.textContent = 'Email format is not valid yet.';
+        result.style.borderLeftColor = '#b8872f';
+      } else if (password.length < 6) {
+        result.textContent = 'Password must be at least 6 characters.';
+        result.style.borderLeftColor = '#b8872f';
+      } else {
+        result.textContent = 'Looks good. This form is ready to submit.';
+        result.style.borderLeftColor = '#4f8f72'; // green = all good
+      }
+    }
+  </script>
+
+  <script src="main.js"></script>
+</body>
+</html>

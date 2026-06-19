@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+  <meta charset="UTF-8"/> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <title>HTML | Ukesh Gurung</title> 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/> 
+</head>
+<body>
+  <nav class="navbar"> <!-- top navigation bar -->
+    <div class="nav-brand">Ukesh Gurung</div> <!-- mey nam/logo -->
+    <ul class="nav-links"> <!-- list of nav links -->
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html" class="active">HTML</a></li> <!-- active = current page -->
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="bootstrap.html">Bootstrap</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button> <!-- menu button for small screen -->
+  </nav>
+
+  <div class="page-hero"> <!-- top banner section -->
+    <h1>HTML  The Skeleton of the Web</h1>
+    <p>HyperText Markup Language gives structure and meaning to every web page.</p>
+  </div>
+
+  <div class="content-section"> <!-- main content wrapper -->
+    <h2>What is HTML?</h2>
+    <p>HTML stands for <strong>HyperText Markup Language</strong>. It is the standard language used to create web pages. HTML tells the browser what content is on the page and how it is structured  headings, paragraphs, images, links, tables, forms, and more.</p>
+    <div class="info-box"> <!-- highlighted box for important note -->
+      <strong> Key Fact</strong>
+      HTML is NOT a programming language  it is a markup language. It describes the structure of content using elements called <strong>tags</strong>.
+    </div>
+    <hr class="divider"/> <!-- line to separate sections -->
+    <h2>Basic HTML Structure</h2>
+    <p>Every HTML page has the same fundamental skeleton:</p>
+    <div class="snippet"> <!-- box to show code example -->
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Page<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Hello, World!<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>This is a paragraph.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span>
+    </div>
+    <hr class="divider"/>
+    <h2>Semantic HTML</h2>
+    <p>Semantic HTML uses <strong>meaningful tags</strong> that describe the purpose of the content, making it better for accessibility and SEO.</p>
+    <div class="two-col"> <!-- 2 column layout for comparison -->
+      <div class="col-card"> <!-- left card -->
+        <div class="mini-icon">DIV</div>
+        <h3> Non-Semantic</h3>
+        <div class="snippet" style="margin-top:12px; font-size:0.8rem;">
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"header"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"nav"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"content"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+        </div>
+      </div>
+      <div class="col-card"> <!-- right card -->
+        <div class="mini-icon">SEO</div>
+        <h3> Semantic</h3>
+        <div class="snippet" style="margin-top:12px; font-size:0.8rem;">
+<span class="tag">&lt;header&gt;</span>...<span class="tag">&lt;/header&gt;</span>
+<span class="tag">&lt;nav&gt;</span>...<span class="tag">&lt;/nav&gt;</span>
+<span class="tag">&lt;main&gt;</span>...<span class="tag">&lt;/main&gt;</span>
+<span class="tag">&lt;footer&gt;</span>...<span class="tag">&lt;/footer&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-box"> <!-- box for live preview -->
+      <h4>Live Example - Semantic Page Preview</h4>
+      <div class="browser-demo"> <!-- fake browser window look -->
+        <div class="browser-bar"> <!-- fake browser top bar -->
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-url">semantic-example.html</span>
+        </div>
+        <div class="browser-body"> <!-- fake browser content -->
+          <header class="live-output" style="margin-bottom:12px;">
+            <strong>&lt;header&gt;</strong>
+            <p style="margin:6px 0 0;">Website title and navigation area</p>
+          </header>
+          <main class="live-output" style="margin-bottom:12px;">
+            <strong>&lt;main&gt;</strong>
+            <p style="margin:6px 0 0;">The most important page content lives here.</p>
+          </main>
+          <footer class="live-output">
+            <strong>&lt;footer&gt;</strong>
+            <p style="margin:6px 0 0;">Copyright, links, and contact information</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Live Demo  HTML Form</h2>
+    <p>This is a working HTML form demonstrating various input types, labels, and a submit button  all written in pure HTML:</p>
+
+    <div class="demo-box">
+      <h4> Live Example  Contact Form</h4>
+      <div style="background:white; padding:28px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06);"> <!-- white card for the form -->
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:0.875rem; font-weight:500; margin-bottom:6px;">Full Name</label> <!-- label for name field -->
+          <input id="html-demo-name" type="text" placeholder="Student Name" style="width:100%; padding:10px 14px; border:1.5px solid #e8e8ec; border-radius:8px; font-family:inherit; font-size:0.9rem; outline:none;" onfocus="this.style.borderColor='#2563eb'" onblur="this.style.borderColor='#e8e8ec'" oninput="previewHtmlForm()"/> <!-- name input, calls preview on typing -->
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:0.875rem; font-weight:500; margin-bottom:6px;">Email Address</label>
+          <input type="email" placeholder="student@example.com" style="width:100%; padding:10px 14px; border:1.5px solid #e8e8ec; border-radius:8px; font-family:inherit; font-size:0.9rem; outline:none;" onfocus="this.style.borderColor='#2563eb'" onblur="this.style.borderColor='#e8e8ec'"/> <!-- type=email checks valid email format -->
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:0.875rem; font-weight:500; margin-bottom:6px;">Subject</label>
+          <select id="html-demo-subject" style="width:100%; padding:10px 14px; border:1.5px solid #e8e8ec; border-radius:8px; font-family:inherit; font-size:0.9rem; background:white; outline:none;" onchange="previewHtmlForm()"> <!-- dropdown for subject -->
+            <option>General Enquiry</option>
+            <option>Job Opportunity</option>
+            <option>Collaboration</option>
+          </select>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:0.875rem; font-weight:500; margin-bottom:6px;">Message</label>
+          <textarea rows="4" placeholder="Your message here..." style="width:100%; padding:10px 14px; border:1.5px solid #e8e8ec; border-radius:8px; font-family:inherit; font-size:0.9rem; resize:vertical; outline:none;" onfocus="this.style.borderColor='#2563eb'" onblur="this.style.borderColor='#e8e8ec'"></textarea> <!-- big box for message -->
+        </div>
+        <button onclick="alert('Form submitted! (HTML form demo)')" style="background:#2563eb; color:white; border:none; padding:12px 28px; border-radius:10px; font-family:inherit; font-size:0.95rem; font-weight:500; cursor:pointer;">Send Message</button> <!-- just shows alert, doesnt really submit -->
+        <div id="html-form-output" class="live-output" style="margin-top:16px;"> <!-- shows live preview text -->
+          Preview: fill in the form to see how input values can be read.
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Common HTML Tags</h2>
+    <div class="tag-pills"> <!-- showing tags as small pill shapes -->
+      <span class="pill">&lt;h1&gt;&lt;h6&gt;</span>
+      <span class="pill">&lt;p&gt;</span>
+      <span class="pill">&lt;a&gt;</span>
+      <span class="pill">&lt;img&gt;</span>
+      <span class="pill">&lt;ul&gt; &lt;ol&gt;</span>
+      <span class="pill green">&lt;table&gt;</span>
+      <span class="pill green">&lt;form&gt;</span>
+      <span class="pill green">&lt;input&gt;</span>
+      <span class="pill amber">&lt;div&gt;</span>
+      <span class="pill amber">&lt;span&gt;</span>
+      <span class="pill pink">&lt;section&gt;</span>
+      <span class="pill pink">&lt;article&gt;</span>
+    </div>
+
+    <h2>HTML Best Practices</h2>
+    <ul class="learning-list"> <!-- list of tips i learned -->
+      <li>Use one clear <strong>&lt;h1&gt;</strong> for the main page topic.</li>
+      <li>Always connect form inputs with labels for accessibility.</li>
+      <li>Add useful <strong>alt</strong> text to images so screen readers understand them.</li>
+      <li>Use semantic elements like header, nav, main, section, article, and footer.</li>
+    </ul>
+
+  </div>
+
+  <footer class="footer"> <!-- bottom footer of page -->
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <script src="main.js"></script> <!-- my javascript file linked at the end -->
+</body>
+</html>

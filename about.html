@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me | Ukesh Gurung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">Ukesh Gurung</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Me</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="bootstrap.html">Bootstrap</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button>
+  </nav>
+
+  <div class="page-hero">
+    <h1>About Me</h1>
+    <p>Aspiring full stack developer with a passion for building things on the web.</p>
+  </div>
+
+  <div class="about-grid">
+    <div>
+      <div class="profile-card">
+        <div class="profile-avatar"></div>
+        <h2>Ukesh Gurung</h2>
+        <p>Full Stack Development Student  CET138</p>
+        <ul class="skills-list" style="text-align:left; margin-top:20px;">
+          <li>HTML5 &amp; Semantic Markup</li>
+          <li>CSS3 &amp; Flexbox/Grid</li>
+          <li>Bootstrap 5 Framework</li>
+          <li>JavaScript (ES6+)</li>
+          <li>Responsive Design</li>
+          <li>Version Control (Git)</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.8rem; margin-bottom:16px;">Hello, I'm Ukesh </h2>
+      <p style="color:#4a5578; margin-bottom:16px;">I'm an aspiring Full Stack Developer currently studying at university. I enjoy creating modern, clean websites and I'm passionate about learning new web development technologies every single day.</p>
+      <p style="color:#4a5578; margin-bottom:32px;">This ePortfolio is a demonstration of everything I've learned during CET138  from the basics of HTML structure, through to interactive JavaScript applications. I believe in building things that are both functional and visually pleasing.</p>
+
+      <h3 style="margin-bottom:20px;">My Skill Progress</h3>
+
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>HTML</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:85%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>CSS</span><span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:78%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Bootstrap</span><span>72%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:72%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>JavaScript</span><span>65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:65%"></div></div>
+      </div>
+
+      <div class="info-box" style="margin-top:36px;">
+        <strong> My Goal</strong>
+        To become a confident full stack developer and build meaningful web applications that solve real-world problems.
+      </div>
+
+      <h3 style="margin:32px 0 16px;">What I Can Build</h3>
+      <div class="cards-grid" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+        <div class="card">
+          <div class="card-icon">WEB</div>
+          <h3>Portfolio Sites</h3>
+          <p>Clean personal websites with responsive layouts and organised content.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">FORM</div>
+          <h3>Interactive Forms</h3>
+          <p>Contact forms, validation messages, and user-friendly input design.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">APP</div>
+          <h3>Small Web Apps</h3>
+          <p>Tools such as calculators, to-do lists, colour pickers, and dashboards.</p>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <h4>Live Example - Learning Plan</h4>
+        <ul class="learning-list">
+          <li>Practice HTML structure by building real pages.</li>
+          <li>Improve CSS layout using Flexbox, Grid, and responsive design.</li>
+          <li>Use Bootstrap to build faster interface components.</li>
+          <li>Write JavaScript features that respond to user actions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

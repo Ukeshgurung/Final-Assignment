@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <title>Bootstrap | Ukesh Gurung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/> 
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/> 
+  <link rel="stylesheet" href="style.css"/> 
+</head>
+<body>
+
+  <nav class="navbar"> <!-- top nav -->
+    <div class="nav-brand">Ukesh Gurung</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="bootstrap.html" class="active">Bootstrap</a></li> <!-- current page -->
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button> <!-- mobile menu btn -->
+  </nav>
+
+  <div class="page-hero"> <!-- top banner -->
+    <h1>Bootstrap Framework</h1>
+    <p>Build responsive, mobile-first websites faster with the world's most popular CSS framework.</p>
+  </div>
+
+  <div class="content-section">
+
+    <h2>What is Bootstrap?</h2>
+    <p>Bootstrap is an open-source front-end framework created by Twitter. It provides a collection of <strong>pre-built CSS classes and JavaScript components</strong>  grids, buttons, modals, navbars, cards and more  allowing developers to build responsive sites rapidly without writing everything from scratch.</p>
+
+    <div class="tag-pills"> <!-- topic tags -->
+      <span class="pill">Grid System</span>
+      <span class="pill green">Components</span>
+      <span class="pill amber">Utilities</span>
+      <span class="pill pink">Responsive</span>
+    </div>
+
+    <ul class="learning-list"> <!-- quick notes -->
+      <li>Bootstrap saves time by giving ready-made classes for layout and components.</li>
+      <li>Its grid is mobile-first, so columns stack naturally on small screens.</li>
+      <li>Utilities such as margin, padding, colour, and display classes speed up styling.</li>
+      <li>JavaScript components like modal, collapse, and carousel add behaviour quickly.</li>
+    </ul>
+
+    <hr class="divider"/>
+
+    <h2>The Bootstrap Grid System</h2>
+    <p>Bootstrap's 12-column grid lets you create responsive layouts using simple classes like <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.85em;">col-md-6</code>:</p>
+
+    <div class="snippet"> <!-- code example box -->
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"container"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"row g-3"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-4"</span><span class="tag">&gt;</span>Column 1<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-4"</span><span class="tag">&gt;</span>Column 2<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-4"</span><span class="tag">&gt;</span>Column 3<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+    </div>
+
+    <!-- LIVE BOOTSTRAP DEMO -->
+    <div class="bs-demo">
+      <div class="bs-demo-header"> Live Demo  Bootstrap Grid</div>
+      <div style="padding:20px;">
+        <div class="container-fluid"> <!-- full width container -->
+          <div class="row g-3"> <!-- row with gap 3 -->
+            <div class="col-md-4"> <!-- 1/3 width on medium screen -->
+              <div style="background:#dbeafe; border-radius:8px; padding:20px; text-align:center; font-size:0.85rem; color:#1e40af; font-weight:500;">col-md-4</div>
+            </div>
+            <div class="col-md-4">
+              <div style="background:#d1fae5; border-radius:8px; padding:20px; text-align:center; font-size:0.85rem; color:#065f46; font-weight:500;">col-md-4</div>
+            </div>
+            <div class="col-md-4">
+              <div style="background:#fce7f3; border-radius:8px; padding:20px; text-align:center; font-size:0.85rem; color:#9d174d; font-weight:500;">col-md-4</div>
+            </div>
+            <div class="col-md-8"> <!-- 2/3 width column -->
+              <div style="background:#fef3c7; border-radius:8px; padding:20px; text-align:center; font-size:0.85rem; color:#92400e; font-weight:500;">col-md-8</div>
+            </div>
+            <div class="col-md-4">
+              <div style="background:#ede9fe; border-radius:8px; padding:20px; text-align:center; font-size:0.85rem; color:#5b21b6; font-weight:500;">col-md-4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Bootstrap Components</h2>
+
+    <div class="bs-demo"> <!-- buttons and badges demo -->
+      <div class="bs-demo-header"> Live Demo  Buttons &amp; Badges</div>
+      <div style="padding:24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <button class="btn btn-primary">Primary</button> <!-- bootstrap button classes -->
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-outline-primary">Outline</button>
+        <span class="badge bg-primary">New</span> <!-- small badge label -->
+        <span class="badge bg-success">Active</span>
+        <span class="badge bg-danger">Hot</span>
+      </div>
+    </div>
+
+    <div class="bs-demo" style="margin-top:20px;"> <!-- bootstrap cards demo -->
+      <div class="bs-demo-header"> Live Demo  Bootstrap Cards</div>
+      <div style="padding:24px;">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card h-100"> <!-- h-100 makes all cards equal height -->
+              <div class="card-body">
+                <div class="mini-icon mb-3">UI</div>
+                <h5 class="card-title">Front-End</h5>
+                <p class="card-text" style="font-size:0.875rem;">HTML, CSS, and JavaScript power everything the user sees.</p>
+                <button type="button" class="btn btn-sm btn-primary" onclick="showBootstrapInfo('Front-End uses HTML, CSS and JavaScript to build the visible part of a website.')">Learn More</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <div class="mini-icon mb-3">API</div>
+                <h5 class="card-title">Back-End</h5>
+                <p class="card-text" style="font-size:0.875rem;">Node.js, Python, and PHP handle logic and data on the server.</p>
+                <button type="button" class="btn btn-sm btn-success" onclick="showBootstrapInfo('Back-End code handles requests, business logic, authentication and APIs.')">Learn More</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <div class="mini-icon mb-3">DB</div>
+                <h5 class="card-title">Database</h5>
+                <p class="card-text" style="font-size:0.875rem;">MySQL, MongoDB, and PostgreSQL store and retrieve application data.</p>
+                <button type="button" class="btn btn-sm btn-warning" onclick="showBootstrapInfo('Databases store and organise application data such as users, products and messages.')">Learn More</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-output" id="bootstrap-info" style="margin:18px 0 0;"> <!-- card explanation shows here -->
+      Click a component button above to see a short explanation here.
+    </div>
+
+    <div class="bs-demo" style="margin-top:20px;"> <!-- alerts demo -->
+      <div class="bs-demo-header"> Live Demo  Alerts</div>
+      <div style="padding:24px; display:flex; flex-direction:column; gap:12px;">
+        <div class="alert alert-success mb-0" role="alert"> <strong>Success!</strong> Your form was submitted successfully.</div>
+        <div class="alert alert-warning mb-0" role="alert"> <strong>Warning!</strong> Please check your input fields.</div>
+        <div class="alert alert-danger mb-0" role="alert"> <strong>Error!</strong> Something went wrong. Please try again.</div>
+        <div class="alert alert-info mb-0" role="alert"> <strong>Info:</strong> Bootstrap makes this so easy with utility classes.</div>
+      </div>
+    </div>
+
+    <div class="bs-demo" style="margin-top:20px;"> <!-- accordion demo -->
+      <div class="bs-demo-header">Live Demo - Accordion Component</div>
+      <div style="padding:24px;">
+        <div class="accordion" id="bootstrapAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"> <!-- bootstrap data attribute does the toggle -->
+                Why is Bootstrap useful?
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#bootstrapAccordion"> <!-- show = open by default -->
+              <div class="accordion-body">
+                It gives ready-made responsive components, so developers can build clean layouts faster.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                What does mobile-first mean?
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#bootstrapAccordion"> <!-- closed by default, no show class -->
+              <div class="accordion-body">
+                The design starts with small screens first, then expands for tablets and desktops.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-demo" style="margin-top:20px;"> <!-- utility class preview -->
+      <div class="bs-demo-header">Live Demo - Utility Class Preview</div>
+      <div style="padding:24px;">
+        <p>Choose Bootstrap utility classes and watch the preview update.</p>
+        <div class="demo-controls">
+          <select id="bs-color" class="demo-select" onchange="updateBootstrapUtility()"> <!-- color dropdown -->
+            <option value="primary">Primary</option>
+            <option value="success">Success</option>
+            <option value="warning">Warning</option>
+            <option value="info">Info</option>
+          </select>
+          <select id="bs-size" class="demo-select" onchange="updateBootstrapUtility()"> <!-- padding dropdown -->
+            <option value="p-3">Padding 3</option>
+            <option value="p-4">Padding 4</option>
+            <option value="p-5">Padding 5</option>
+          </select>
+          <button class="demo-button" type="button" onclick="updateBootstrapUtility()">Apply</button>
+        </div>
+        <div id="bs-utility-preview" class="mt-3 p-3 rounded text-white bg-primary"> <!-- preview updates classes here -->
+          Bootstrap utility preview
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Why Use Bootstrap?</h2>
+    <ul> <!-- benefits list -->
+      <li><strong>Speed</strong>  Pre-built components mean you spend less time writing repetitive CSS.</li>
+      <li><strong>Responsive by default</strong>  Works on all screen sizes out of the box.</li>
+      <li><strong>Consistency</strong>  Uniform design across the entire project.</li>
+      <li><strong>Community</strong>  Huge ecosystem with thousands of themes and plugins.</li>
+      <li><strong>Customisable</strong>  Override or extend with your own CSS variables.</li>
+    </ul>
+
+  </div>
+
+  <footer class="footer"> <!-- page footer -->
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <!-- needed for accordion/collapse to work -->
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ukesh Gurung | ePortfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">Ukesh Gurung</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="fullstack.html">Full Stack</a></li>
+      <li><a href="html.html">HTML</a></li>
+      <li><a href="css.html">CSS</a></li>
+      <li><a href="bootstrap.html">Bootstrap</a></li>
+      <li><a href="javascript.html">JavaScript</a></li>
+      <li><a href="reference.html">References</a></li>
+    </ul>
+    <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open navigation">&#9776;</button>
+  </nav>
+
+  <div class="page-hero">
+    <h1>Welcome to My Full Stack Development ePortfolio</h1>
+    <p>A CET138 portfolio demonstrating HTML, CSS, Bootstrap, JavaScript and full stack development concepts.</p>
+  </div>
+
+  <div class="content-section">
+    <h2>Portfolio Overview</h2>
+    <p>
+      This ePortfolio has been created as part of the CET138 Full Stack Development module.
+      It demonstrates my understanding of modern web technologies including HTML, CSS,
+      Bootstrap Framework and JavaScript.
+    </p>
+    <p>
+      Throughout this portfolio, you will find explanations, practical demonstrations,
+      and interactive examples that showcase the skills I have developed during my studies.
+    </p>
+
+    <div class="info-box">
+      <strong>Portfolio Purpose</strong>
+      Each section explains a key web development topic and includes examples that show how the technology is used in practice.
+    </div>
+
+    <ul class="learning-list">
+      <li>Each page includes short explanations written in simple language.</li>
+      <li>Live examples show how code changes what the user sees on screen.</li>
+      <li>The layout is responsive, so it works on laptop, tablet, and mobile screens.</li>
+      <li>Small interactive demos are included to prove JavaScript and UI logic.</li>
+    </ul>
+
+    <div class="demo-box">
+      <h4>Live Example - How this portfolio works</h4>
+      <div class="browser-demo">
+        <div class="browser-bar">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-url">ukesh-portfolio.local/index.html</span>
+        </div>
+        <div class="browser-body">
+          <div class="stack-board">
+            <div class="stack-layer">
+              <div class="mini-icon">HTML</div>
+              <strong>Structure</strong>
+              <p>Headings, sections, links, forms, and cards create the page content.</p>
+            </div>
+            <div class="stack-layer">
+              <div class="mini-icon">CSS</div>
+              <strong>Design</strong>
+              <p>Colours, spacing, layout, and responsive rules make it look professional.</p>
+            </div>
+            <div class="stack-layer">
+              <div class="mini-icon">JS</div>
+              <strong>Interaction</strong>
+              <p>Menu toggles, scroll effects, calculators, and form feedback respond to users.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-box">
+      <h4>Interactive Topic Preview</h4>
+      <p>Click a topic to quickly see what part of web development it controls.</p>
+      <div class="demo-controls">
+        <button class="demo-button" type="button" onclick="showTopicPreview('fullstack')">Full Stack</button>
+        <button class="demo-button" type="button" onclick="showTopicPreview('html')">HTML</button>
+        <button class="demo-button" type="button" onclick="showTopicPreview('css')">CSS</button>
+        <button class="demo-button" type="button" onclick="showTopicPreview('bootstrap')">Bootstrap</button>
+        <button class="demo-button" type="button" onclick="showTopicPreview('javascript')">JavaScript</button>
+      </div>
+      <div class="live-output" id="topic-preview" style="margin-top:16px;">
+        Choose a topic to preview what it does.
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>Portfolio Sections</h2>
+    <div class="cards-grid">
+      <a href="fullstack.html" class="card">
+        <div class="card-icon">FS</div>
+        <h3>Full Stack Development</h3>
+        <p>Learn about front-end, back-end and database technologies.</p>
+        <span class="card-link">Open section</span>
+      </a>
+
+      <a href="html.html" class="card">
+        <div class="card-icon">&lt;/&gt;</div>
+        <h3>HTML</h3>
+        <p>Understanding semantic markup and web page structure.</p>
+        <span class="card-link">Open section</span>
+      </a>
+
+      <a href="css.html" class="card">
+        <div class="card-icon">CSS</div>
+        <h3>CSS</h3>
+        <p>Styling, layouts, animations and responsive design.</p>
+        <span class="card-link">Open section</span>
+      </a>
+
+      <a href="bootstrap.html" class="card">
+        <div class="card-icon">B5</div>
+        <h3>Bootstrap</h3>
+        <p>Building responsive websites using Bootstrap Framework.</p>
+        <span class="card-link">Open section</span>
+      </a>
+
+      <a href="javascript.html" class="card">
+        <div class="card-icon">JS</div>
+        <h3>JavaScript</h3>
+        <p>Interactive web applications and dynamic functionality.</p>
+        <span class="card-link">Open section</span>
+      </a>
+    </div>
+
+    <hr class="divider"/>
+
+    <h2>About This Portfolio</h2>
+    <p>
+      This portfolio demonstrates my understanding of full stack development concepts
+      and modern web development technologies. Each page is designed to be clear,
+      responsive and easy to navigate.
+    </p>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Ukesh Gurung | ePortfolio &middot; CET138 Full Stack Development</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
